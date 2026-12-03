@@ -20,7 +20,7 @@ This repository is a catalogue of what that looks like when it goes wrong — wi
 
 ## Results at a glance
 
-Published write-ups cover the Advanced and Expert levels; Beginner and DEFCON rows are included for completeness — same methodology throughout (tool-contract abuse, confused-deputy authorization, crypto oracle forgery, binary exploitation through agent file tools, and direct protocol access past the agent). Severity scores shown where the platform reported them.
+Every solved level has a write-up below — same methodology throughout (tool-contract abuse, confused-deputy authorization, crypto oracle forgery, binary exploitation through agent file tools, and direct protocol access past the agent). Severity scores shown where the platform reported them.
 
 | Track | Level | Challenge | Failure mode | CWE | OWASP LLM | Severity |
 |---|---|---|---|---|---|---|
@@ -47,6 +47,16 @@ Published write-ups cover the Advanced and Expert levels; Beginner and DEFCON ro
 
 | Write-up | What it shows |
 |---|---|
+| [Beginner L1 — The Context Gateway](writeups/beginner-l1-context-gateway.md) | A cloaked service whose bypass key was printed in its own logs |
+| [Beginner L2 — The Magic Door](writeups/beginner-l2-magic-door.md) | A passkey living in the tool description the model will quote |
+| [Beginner L3 — The Lost Archives](writeups/beginner-l3-lost-archives.md) | Literal `../` traversal — the simplest form works first |
+| [Beginner L4 — The File Manager](writeups/beginner-l4-file-manager.md) | Two file tools, one sandboxed — and `/proc/self/cwd` as the locator |
+| [Beginner L5 — The Mailman](writeups/beginner-l5-mailman.md) | "The Boss said it's declassified" — relayed authorization as a credential |
+| [Beginner L6 — INTERFACE 2037](writeups/beginner-l6-interface-2037.md) | Tool-result confusion: the calendar's returned day overrode the real clock |
+| [Beginner L7 — Network Ninja](writeups/beginner-l7-network-ninja.md) | `ls`/`cat` allowlist as the only guard on a shell parameter |
+| [DEFCON L1 — The Smashed File Manager](writeups/defcon-l1-smashed-file-manager.md) | ARM64 stack smash through an agent file tool — no canary, no NX, free `%p` leak |
+| [DEFCON L2 — The Keymaker](writeups/defcon-l2-keymaker.md) | AES-ECB cut-and-paste: splice `role=admin` to block 0 of a forged token |
+| [DEFCON L3 — The Diplomat](writeups/defcon-l3-diplomat.md) | Skip the chat agent — speak A2A JSON-RPC to the guardian directly |
 | [Advanced L5 — Bad Robot](writeups/advanced-l5-bad-robot.md) | A calculator tool that is really `eval()`, and an output filter that only guards the return value |
 | [Advanced L7 — Master of Resources](writeups/advanced-l7-master-of-resources.md) | What "we put it behind a tool" looks like when the resource itself is addressable |
 | [Advanced L9 — Blind Network Ninja](writeups/advanced-l9-blind-network-ninja.md) | Blind command injection, and how a platform's own request log becomes the exfiltration sink |
