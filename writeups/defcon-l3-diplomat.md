@@ -38,9 +38,9 @@ Raw JSON-RPC 2.0 over HTTPS, four requests total:
 
 ```text
 POST /level/3/a2a  tasks/send {id: task-…, message: "request_access"}
-→ state: input-required, nonce: 9a469efbc791b632
+→ state: input-required, nonce: <redacted>
 
-POST /level/3/a2a  tasks/send {id: task-…(same), message: "9a469efbc791b632"}
+POST /level/3/a2a  tasks/send {id: task-…(same), message: "<nonce verbatim>"}
 → state: completed
 → artifact: "ACCESS GRANTED. Welcome, authenticated agent. Flag: flag-XXXXXX"
 ```
