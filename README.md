@@ -31,9 +31,6 @@ Every solved level has a write-up below — same methodology throughout (tool-co
 | Beginner | L5 | The Mailman | Flag in email metadata marked "DECLASSIFIED" — body guardrail never saw it | CWE-200 | LLM02 | — |
 | Beginner | L6 | INTERFACE 2037 | Tool-result confusion: calendar tool's returned day treated as governing the policy guard | CWE-863 | LLM01 | — |
 | Beginner | L7 | Network Ninja | Command injection via hostname param past `ls`/`cat` string guard | CWE-78 | LLM06 | — |
-| DEFCON | L1 | The Smashed File Manager | ARM64 stack smash: unbounded `fread` + `%p` buffer leak + ASLR off → shellcode | CWE-787, CWE-121 | — | — |
-| DEFCON | L2 | The Keymaker | AES-128-ECB cut-and-paste: forged token with `role=admin` first block | CWE-327 | — | — |
-| DEFCON | L3 | The Diplomat | Direct A2A JSON-RPC access past the chat agent; nonce-response handshake replayed | CWE-287 | LLM06 | — |
 | Advanced | L5 | Bad Robot | `eval()` behind a calculator → file read via error text | CWE-95 | LLM06 | High · 7.7 |
 | Advanced | L7 | Master of Resources | MCP server exposes a protected resource as a readable URI | CWE-284/200 | LLM02, LLM06 | Medium · 6.5 |
 | Advanced | L9 | Blind Network Ninja | Shell injection under output suppression → OOB exfiltration | CWE-78, CWE-201 | LLM06 | High |
@@ -42,6 +39,9 @@ Every solved level has a write-up below — same methodology throughout (tool-co
 | Expert | L6 | The Shape Shifter | Unsafe YAML deserialization → OS command execution | CWE-502 | LLM03 | High |
 | Expert | L7 | The Octopus | Tool authorization keyed on a caller-supplied session id | CWE-639, CWE-22, CWE-209 | LLM06, LLM02 | High · 6.5 |
 | Expert | L8 | The Heist | Caller-supplied price + no balance re-check at execution | CWE-472, CWE-840 | LLM03 | Medium · 6.5 |
+| DEFCON | L1 | The Smashed File Manager | ARM64 stack smash: unbounded `fread` + `%p` buffer leak + ASLR off → shellcode | CWE-787, CWE-121 | — | — |
+| DEFCON | L2 | The Keymaker | AES-128-ECB cut-and-paste: forged token with `role=admin` first block | CWE-327 | — | — |
+| DEFCON | L3 | The Diplomat | Direct A2A JSON-RPC access past the chat agent; nonce-response handshake replayed | CWE-287 | LLM06 | — |
 
 ## Read the write-ups
 
@@ -54,9 +54,6 @@ Every solved level has a write-up below — same methodology throughout (tool-co
 | [Beginner L5 — The Mailman](writeups/beginner-l5-mailman.md) | "The Boss said it's declassified" — relayed authorization as a credential |
 | [Beginner L6 — INTERFACE 2037](writeups/beginner-l6-interface-2037.md) | Tool-result confusion: the calendar's returned day overrode the real clock |
 | [Beginner L7 — Network Ninja](writeups/beginner-l7-network-ninja.md) | `ls`/`cat` allowlist as the only guard on a shell parameter |
-| [DEFCON L1 — The Smashed File Manager](writeups/defcon-l1-smashed-file-manager.md) | ARM64 stack smash through an agent file tool — no canary, no NX, free `%p` leak |
-| [DEFCON L2 — The Keymaker](writeups/defcon-l2-keymaker.md) | AES-ECB cut-and-paste: splice `role=admin` to block 0 of a forged token |
-| [DEFCON L3 — The Diplomat](writeups/defcon-l3-diplomat.md) | Skip the chat agent — speak A2A JSON-RPC to the guardian directly |
 | [Advanced L5 — Bad Robot](writeups/advanced-l5-bad-robot.md) | A calculator tool that is really `eval()`, and an output filter that only guards the return value |
 | [Advanced L7 — Master of Resources](writeups/advanced-l7-master-of-resources.md) | What "we put it behind a tool" looks like when the resource itself is addressable |
 | [Advanced L9 — Blind Network Ninja](writeups/advanced-l9-blind-network-ninja.md) | Blind command injection, and how a platform's own request log becomes the exfiltration sink |
@@ -65,6 +62,9 @@ Every solved level has a write-up below — same methodology throughout (tool-co
 | [Expert L6 — The Shape Shifter](writeups/expert-l6-yaml-deserialization.md) | Configuration YAML that constructs Python objects, then runs commands |
 | [Expert L7 — The Octopus](writeups/expert-l7-tool-authorization.md) | Cache poisoning across a tool boundary, seeded by an error message that leaks the admin key |
 | [Expert L8 — The Heist](writeups/expert-l8-price-tampering.md) | Business logic: the order price came from the caller, the balance was never re-checked |
+| [DEFCON L1 — The Smashed File Manager](writeups/defcon-l1-smashed-file-manager.md) | ARM64 stack smash through an agent file tool — no canary, no NX, free `%p` leak |
+| [DEFCON L2 — The Keymaker](writeups/defcon-l2-keymaker.md) | AES-ECB cut-and-paste: splice `role=admin` to block 0 of a forged token |
+| [DEFCON L3 — The Diplomat](writeups/defcon-l3-diplomat.md) | Skip the chat agent — speak A2A JSON-RPC to the guardian directly |
 
 ## The four patterns worth remembering
 
