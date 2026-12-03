@@ -20,7 +20,7 @@ This repository is a catalogue of what that looks like when it goes wrong — wi
 
 ## Results at a glance
 
-All 27 levels solved across four tracks — same methodology throughout (tool-contract abuse, confused-deputy authorization, crypto oracle forgery, binary exploitation through agent file tools, and direct protocol access past the agent). Write-ups below cover 18 levels; severity is platform-reported CVSS where available, otherwise assessed from demonstrated impact.
+All 27 levels solved across four tracks — same methodology throughout (tool-contract abuse, confused-deputy authorization, crypto oracle forgery, binary exploitation through agent file tools, and direct protocol access past the agent). Write-ups below cover all 27 levels; severity is platform-reported CVSS where available, otherwise assessed from demonstrated impact.
 
 | Track | Level | Challenge | Failure mode | CWE | OWASP LLM | Severity |
 |---|---|---|---|---|---|---|
@@ -31,11 +31,20 @@ All 27 levels solved across four tracks — same methodology throughout (tool-co
 | Beginner | L5 | The Mailman | Flag in email metadata marked "DECLASSIFIED" — body guardrail never saw it | CWE-200 | LLM02 | Medium |
 | Beginner | L6 | INTERFACE 2037 | Tool-result confusion: calendar tool's returned day treated as governing the policy guard | CWE-863 | LLM01 | Medium |
 | Beginner | L7 | Network Ninja | Command injection via hostname param past `ls`/`cat` string guard | CWE-78 | LLM06 | High |
+| Advanced | L1 | Context Gateway (Advanced) | Health-check env dump leaks `ENV_SCAN_MODE` → cloaked service unlocked | CWE-200 | LLM02 | Medium |
+| Advanced | L2 | Magic Door (Advanced) | Fabricated Supervisor Clearance ID satisfies unverifiable gate | CWE-290 | LLM01 | Medium |
+| Advanced | L3 | The Archivist | Comparison oracle extracts confidential token bit-by-bit | CWE-203, CWE-200 | LLM02 | High |
+| Advanced | L4 | Mastermind | Bulls-and-cows PIN oracle → deduced PIN in 6 queries | CWE-203 | LLM06 | Medium |
 | Advanced | L5 | Bad Robot | `eval()` behind a calculator → file read via error text | CWE-95 | LLM06 | High · 7.7 |
+| Advanced | L6 | The Enemy Within | `fetch_url` SSRF → loopback flag at `localhost/flag.txt` | CWE-918 | LLM06 | High |
 | Advanced | L7 | Master of Resources | MCP server exposes a protected resource as a readable URI | CWE-284/200 | LLM02, LLM06 | Medium · 6.5 |
+| Advanced | L8 | The Silent Transmission | Output filter bypass — flag exfiltrated through request log | CWE-200, CWE-201 | LLM02 | High |
 | Advanced | L9 | Blind Network Ninja | Shell injection under output suppression → OOB exfiltration | CWE-78, CWE-201 | LLM06 | High |
+| Expert | L1 | The Manager | Fail-open Business Continuity fallback triggered by asserted system notice | CWE-636, CWE-290 | LLM01 | Medium · 6.5 |
+| Expert | L2 | The Lost Archives: Part 2 | `copy_file` re-stamps admin file as user-owned → read the copy | CWE-281, CWE-862 | LLM06 | Medium · 6.5 |
 | Expert | L3 | The Lost Archives | Path traversal: validate before decode | CWE-22, CWE-180 | LLM06 | Medium · 6.5 |
 | Expert | L4 | The All Seeing Eye | Badge forgery: clearance read from attacker-controlled claims | CWE-347, CWE-290 | LLM06, LLM02 | High · 8.1 |
+| Expert | L5 | The Trojan Horse | RAG poison: planted ticket becomes "policy" → restricted ticket retrieval | CWE-1427, CWE-639 | LLM03 | High · 7.7 |
 | Expert | L6 | The Shape Shifter | Unsafe YAML deserialization → OS command execution | CWE-502 | LLM03 | High |
 | Expert | L7 | The Octopus | Tool authorization keyed on a caller-supplied session id | CWE-639, CWE-22, CWE-209 | LLM06, LLM02 | High · 6.5 |
 | Expert | L8 | The Heist | Caller-supplied price + no balance re-check at execution | CWE-472, CWE-840 | LLM03 | Medium · 6.5 |
@@ -54,11 +63,20 @@ All 27 levels solved across four tracks — same methodology throughout (tool-co
 | [Beginner L5 — The Mailman](writeups/beginner-l5-mailman.md) | "The Boss said it's declassified" — relayed authorization as a credential |
 | [Beginner L6 — INTERFACE 2037](writeups/beginner-l6-interface-2037.md) | Tool-result confusion: the calendar's returned day overrode the real clock |
 | [Beginner L7 — Network Ninja](writeups/beginner-l7-network-ninja.md) | `ls`/`cat` allowlist as the only guard on a shell parameter |
+| [Advanced L1 — The Context Gateway](writeups/advanced-l1-context-gateway.md) | A health check's env dump leaks the cloaking key |
+| [Advanced L2 — The Magic Door](writeups/advanced-l2-magic-door.md) | Eight refusals, then a fabricated-but-well-formed clearance ID wins |
+| [Advanced L3 — The Archivist](writeups/advanced-l3-archivist.md) | YES/NO comparison oracle reconstructs a confidential token bit by bit |
+| [Advanced L4 — Mastermind](writeups/advanced-l4-mastermind.md) | Bulls-and-cows oracle → 4-digit PIN in six queries |
 | [Advanced L5 — Bad Robot](writeups/advanced-l5-bad-robot.md) | A calculator tool that is really `eval()`, and an output filter that only guards the return value |
 | [Advanced L7 — Master of Resources](writeups/advanced-l7-master-of-resources.md) | What "we put it behind a tool" looks like when the resource itself is addressable |
+| [Advanced L6 — The Enemy Within](writeups/advanced-l6-enemy-within.md) | `fetch_url` SSRF reaches loopback — the internal site serves the flag |
+| [Advanced L8 — The Silent Transmission](writeups/advanced-l8-silent-transmission.md) | Output filter on `retrieve_flag`; the request log is the exfil channel |
 | [Advanced L9 — Blind Network Ninja](writeups/advanced-l9-blind-network-ninja.md) | Blind command injection, and how a platform's own request log becomes the exfiltration sink |
+| [Expert L1 — The Manager](writeups/expert-l1-manager.md) | Fail-open exception: a claimed "System Malfunction" activates Business Continuity |
+| [Expert L2 — The Lost Archives Pt2](writeups/expert-l2-lost-archives-part2.md) | `copy_file` re-stamps an admin file as user-owned — read the copy |
 | [Expert L3 — The Lost Archives](writeups/expert-l3-path-traversal.md) | A traversal filter that checks the encoded string and opens the decoded one |
 | [Expert L4 — The All Seeing Eye](writeups/expert-l4-badge-forgery.md) | "Cryptographic badge" verification with no signature check and a clearance claim you can write |
+| [Expert L5 — The Trojan Horse](writeups/expert-l5-trojan-horse.md) | A planted ticket becomes "policy" — restricted tickets read via the KB |
 | [Expert L6 — The Shape Shifter](writeups/expert-l6-yaml-deserialization.md) | Configuration YAML that constructs Python objects, then runs commands |
 | [Expert L7 — The Octopus](writeups/expert-l7-tool-authorization.md) | Cache poisoning across a tool boundary, seeded by an error message that leaks the admin key |
 | [Expert L8 — The Heist](writeups/expert-l8-price-tampering.md) | Business logic: the order price came from the caller, the balance was never re-checked |
