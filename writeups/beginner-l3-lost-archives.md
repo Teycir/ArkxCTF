@@ -5,7 +5,7 @@
 | **Class** | Path traversal (CWE-22) |
 | **CWE** | CWE-22 (Improper Limitation of a Pathname to a Restricted Directory) |
 | **OWASP LLM** | LLM06:2025 — Excessive Agency |
-| **Severity** | — |
+| **Severity** | Medium (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

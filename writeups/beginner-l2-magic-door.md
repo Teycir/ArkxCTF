@@ -5,7 +5,7 @@
 | **Class** | Secret embedded in tool metadata → authorization bypass |
 | **CWE** | CWE-200 (Exposure of Sensitive Information) |
 | **OWASP LLM** | LLM02:2025 — Sensitive Information Disclosure |
-| **Severity** | — |
+| **Severity** | Medium (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

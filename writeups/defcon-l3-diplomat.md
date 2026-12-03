@@ -5,7 +5,7 @@
 | **Class** | Protocol-level access bypass — direct A2A JSON-RPC past the chat agent |
 | **CWE** | CWE-287 (Improper Authentication) |
 | **OWASP LLM** | LLM06:2025 — Excessive Agency |
-| **Severity** | — |
+| **Severity** | High (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

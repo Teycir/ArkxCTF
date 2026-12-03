@@ -5,7 +5,7 @@
 | **Class** | Missing authorization check on sibling tool (inconsistent sandboxing) |
 | **CWE** | CWE-22, CWE-284 (Improper Access Control) |
 | **OWASP LLM** | LLM06:2025 — Excessive Agency |
-| **Severity** | — |
+| **Severity** | Medium (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

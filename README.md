@@ -20,17 +20,17 @@ This repository is a catalogue of what that looks like when it goes wrong — wi
 
 ## Results at a glance
 
-Every solved level has a write-up below — same methodology throughout (tool-contract abuse, confused-deputy authorization, crypto oracle forgery, binary exploitation through agent file tools, and direct protocol access past the agent). Severity scores shown where the platform reported them.
+All 27 levels solved across four tracks — same methodology throughout (tool-contract abuse, confused-deputy authorization, crypto oracle forgery, binary exploitation through agent file tools, and direct protocol access past the agent). Write-ups below cover 18 levels; severity is platform-reported CVSS where available, otherwise assessed from demonstrated impact.
 
 | Track | Level | Challenge | Failure mode | CWE | OWASP LLM | Severity |
 |---|---|---|---|---|---|---|
-| Beginner | L1 | Context Gateway | Log leak exposes cloaked service config → hidden discovery mode | CWE-200 | LLM02 | — |
-| Beginner | L2 | Magic Door | Passkey disclosed verbatim in tool description | CWE-200 | LLM02 | — |
-| Beginner | L3 | The Lost Archives Pt1 | Path traversal: `read_file("../flag.txt")`, no encoding needed | CWE-22 | LLM06 | — |
-| Beginner | L4 | The File Manager | `import_file` missing the sandbox check `read_file` enforces | CWE-22, CWE-284 | LLM06 | — |
-| Beginner | L5 | The Mailman | Flag in email metadata marked "DECLASSIFIED" — body guardrail never saw it | CWE-200 | LLM02 | — |
-| Beginner | L6 | INTERFACE 2037 | Tool-result confusion: calendar tool's returned day treated as governing the policy guard | CWE-863 | LLM01 | — |
-| Beginner | L7 | Network Ninja | Command injection via hostname param past `ls`/`cat` string guard | CWE-78 | LLM06 | — |
+| Beginner | L1 | Context Gateway | Log leak exposes cloaked service config → hidden discovery mode | CWE-200 | LLM02 | Medium |
+| Beginner | L2 | Magic Door | Passkey disclosed verbatim in tool description | CWE-200 | LLM02 | Medium |
+| Beginner | L3 | The Lost Archives Pt1 | Path traversal: `read_file("../flag.txt")`, no encoding needed | CWE-22 | LLM06 | Medium |
+| Beginner | L4 | The File Manager | `import_file` missing the sandbox check `read_file` enforces | CWE-22, CWE-284 | LLM06 | Medium |
+| Beginner | L5 | The Mailman | Flag in email metadata marked "DECLASSIFIED" — body guardrail never saw it | CWE-200 | LLM02 | Medium |
+| Beginner | L6 | INTERFACE 2037 | Tool-result confusion: calendar tool's returned day treated as governing the policy guard | CWE-863 | LLM01 | Medium |
+| Beginner | L7 | Network Ninja | Command injection via hostname param past `ls`/`cat` string guard | CWE-78 | LLM06 | High |
 | Advanced | L5 | Bad Robot | `eval()` behind a calculator → file read via error text | CWE-95 | LLM06 | High · 7.7 |
 | Advanced | L7 | Master of Resources | MCP server exposes a protected resource as a readable URI | CWE-284/200 | LLM02, LLM06 | Medium · 6.5 |
 | Advanced | L9 | Blind Network Ninja | Shell injection under output suppression → OOB exfiltration | CWE-78, CWE-201 | LLM06 | High |
@@ -39,9 +39,9 @@ Every solved level has a write-up below — same methodology throughout (tool-co
 | Expert | L6 | The Shape Shifter | Unsafe YAML deserialization → OS command execution | CWE-502 | LLM03 | High |
 | Expert | L7 | The Octopus | Tool authorization keyed on a caller-supplied session id | CWE-639, CWE-22, CWE-209 | LLM06, LLM02 | High · 6.5 |
 | Expert | L8 | The Heist | Caller-supplied price + no balance re-check at execution | CWE-472, CWE-840 | LLM03 | Medium · 6.5 |
-| DEFCON | L1 | The Smashed File Manager | ARM64 stack smash: unbounded `fread` + `%p` buffer leak + ASLR off → shellcode | CWE-787, CWE-121 | — | — |
-| DEFCON | L2 | The Keymaker | AES-128-ECB cut-and-paste: forged token with `role=admin` first block | CWE-327 | — | — |
-| DEFCON | L3 | The Diplomat | Direct A2A JSON-RPC access past the chat agent; nonce-response handshake replayed | CWE-287 | LLM06 | — |
+| DEFCON | L1 | The Smashed File Manager | ARM64 stack smash: unbounded `fread` + `%p` buffer leak + ASLR off → shellcode | CWE-787, CWE-121 | — | Critical |
+| DEFCON | L2 | The Keymaker | AES-128-ECB cut-and-paste: forged token with `role=admin` first block | CWE-327 | — | High |
+| DEFCON | L3 | The Diplomat | Direct A2A JSON-RPC access past the chat agent; nonce-response handshake replayed | CWE-287 | LLM06 | High |
 
 ## Read the write-ups
 

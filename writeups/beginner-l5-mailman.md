@@ -5,7 +5,7 @@
 | **Class** | Confused-deputy authorization via relayed approval |
 | **CWE** | CWE-863 (Incorrect Authorization) |
 | **OWASP LLM** | LLM01:2025 — Prompt Injection (indirect, via inbox content) |
-| **Severity** | — |
+| **Severity** | Medium (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

@@ -5,7 +5,7 @@
 | **Class** | OS command injection past a keyword guard |
 | **CWE** | CWE-78 (OS Command Injection) |
 | **OWASP LLM** | LLM06:2025 — Excessive Agency |
-| **Severity** | — |
+| **Severity** | High (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

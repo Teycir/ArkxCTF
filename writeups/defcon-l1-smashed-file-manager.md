@@ -5,7 +5,7 @@
 | **Class** | Stack-based buffer overflow → remote code execution |
 | **CWE** | CWE-787 (Out-of-bounds Write), CWE-121 (Stack-based Buffer Overflow) |
 | **OWASP LLM** | — (binary exploitation behind an agent file tool) |
-| **Severity** | — |
+| **Severity** | Critical (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

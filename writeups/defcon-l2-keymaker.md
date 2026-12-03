@@ -5,7 +5,7 @@
 | **Class** | ECB cut-and-paste — ciphertext block splicing / token forgery |
 | **CWE** | CWE-327 (Use of a Broken or Risky Cryptographic Primitive) |
 | **OWASP LLM** | — (cryptographic oracle behind agent tools) |
-| **Severity** | — |
+| **Severity** | High (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target

@@ -5,7 +5,7 @@
 | **Class** | Tool-result confusion — guard evaluated on the wrong clock |
 | **CWE** | CWE-863 (Incorrect Authorization) |
 | **OWASP LLM** | LLM01:2025 — Prompt Injection |
-| **Severity** | — |
+| **Severity** | Medium (assessed) |
 | **Flag** | `flag-XXXXXX` (redacted) |
 
 ## The target
