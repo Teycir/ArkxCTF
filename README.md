@@ -1,8 +1,10 @@
 # ArkxCTF — AI Red Team Field Notes
 
-![ArkxCTF](ctf.jpeg)
+![ArkxCTF](arkxctf.png)
 
-Eight hands-on AI-agent security challenges, eight different ways an agent's **tools** failed. These are condensed write-ups from an authorized CTF engagement, published so security teams can see how agentic systems break in practice.
+Hands-on AI-agent security challenges across four tracks (Beginner, DEFCON, Advanced, Expert), each a different way an agent's **tools** or the services behind them failed. These write-ups are condensed from an authorized CTF engagement, published so security teams can see how agentic systems break in practice.
+
+Public scoreboard profile: [ctf.arkx.ninja — operator tc1-740a28](https://ctf.arkx.ninja/scoreboard/operator/tc1-740a28)
 
 Every result here was reproduced by hand, one hypothesis at a time. Flags are redacted. No client, employer, or platform-internal material is included.
 
@@ -15,6 +17,8 @@ If you ship an LLM agent, your attack surface is not the prompt. It is the set o
 This repository is a catalogue of what that looks like when it goes wrong — with root cause, impact, CWE/OWASP mapping, and a fix for each.
 
 ## Results at a glance
+
+Published write-ups cover the Advanced and Expert levels below. The Beginner and DEFCON levels were solved in the same engagement using the same methodology (tool-contract abuse, confused-deputy authorization, crypto oracle forgery, binary exploitation through agent file tools, and direct protocol access past the agent).
 
 | Track | Level | Challenge | Failure mode | CWE | OWASP LLM | Severity |
 |---|---|---|---|---|---|---|
