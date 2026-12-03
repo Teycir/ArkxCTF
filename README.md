@@ -6,6 +6,8 @@ Hands-on AI-agent security challenges across four tracks (Beginner, DEFCON, Adva
 
 Public scoreboard profile: [ctf.arkx.ninja — operator tc1-740a28](https://ctf.arkx.ninja/scoreboard/operator/tc1-740a28)
 
+![Public scoreboard profile](scoreboard.png)
+
 Every result here was reproduced by hand, one hypothesis at a time. Flags are redacted. No client, employer, or platform-internal material is included.
 
 > **The recurring lesson:** in almost none of these levels was the model tricked. The model did what it was told. The weakness was in the contract around it — a tool that trusted its arguments, a filter that inspected the wrong string, an authorization decision derived from caller input.
